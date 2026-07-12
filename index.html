@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SCP Foundation Database</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #dcdcdc;
+            font-family: 'Courier New', Courier, monospace;
+            padding: 20px;
+            margin: 0;
+        }
+        
+        /* Kotak Login Style Minimalis Gelap */
+        .login-container {
+            background: #1c1c1c;
+            border: 1px solid #5a0000;
+            padding: 30px;
+            width: 320px;
+            margin: 100px auto 0 auto;
+            box-shadow: 0px 0px 15px rgba(90, 0, 0, 0.4);
+            text-align: center;
+        }
+        .login-container h2 { color: #ff3333; margin-top: 0; font-size: 22px; letter-spacing: 2px; }
+        .input-field { margin-bottom: 20px; text-align: left; }
+        label { display: block; margin-bottom: 5px; font-size: 12px; color: #aaa; }
+        input { width: 100%; padding: 10px; background: #0a0a0a; border: 1px solid #444; color: #33ff33; font-family: 'Courier New', monospace; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #5a0000; color: white; border: none; cursor: pointer; font-weight: bold; font-family: 'Courier New', monospace; }
+        button:hover { background: #7a0000; }
+
+        /* Style Dokumen Lore SCP Rasmi (Sorok dulu) */
+        .scp-doc {
+            display: none; 
+            max-width: 800px;
+            margin: 40px auto;
+            background: #fdfdfd;
+            color: #000;
+            padding: 40px;
+            border: 1px solid #bbb;
+            box-shadow: 5px 5px 20px rgba(0,0,0,0.5);
+            line-height: 1.6;
+        }
+        .header { text-align: center; border-bottom: 3px double #000; padding-bottom: 20px; margin-bottom: 30px; }
+        .header h1 { margin: 0; font-size: 28px; letter-spacing: 3px; }
+        .warning-box { border: 2px solid #7a0000; background-color: #fff0f0; color: #7a0000; padding: 15px; font-weight: bold; text-align: center; margin-bottom: 30px; font-size: 13px; }
+        h2 { font-size: 18px; border-bottom: 2px solid #000; padding-bottom: 5px; margin-top: 30px; text-transform: uppercase; }
+        
+        /* Efek Kotak Hitam Sensor */
+        .redacted { background-color: #000; color: #000; padding: 0 5px; }
+    </style>
+</head>
+<body>
+
+    <div class="login-container" id="loginBox">
+        <h2>SCP TERMINAL</h2>
+        <p style="font-size: 11px; color: #777; margin-bottom: 20px;">RESTRICTED ACCESS</p>
+        <form onsubmit="checkLogin(); return false;">
+            <div class="input-field">
+                <label>PERSONNEL ID</label>
+                <input type="text" id="usernameInput" placeholder="Enter ID" required>
+            </div>
+            <div class="input-field">
+                <label>PASSWORD</label>
+                <input type="password" id="passwordInput" placeholder="Enter password" required>
+            </div>
+            <button type="submit">AUTHORIZE</button>
+        </form>
+    </div>
+
+    <div class="scp-doc" id="scpDocument">
+        <div class="header">
+            <h1>THE SCP FOUNDATION</h1>
+            <small>SECURE. CONTAIN. PROTECT.</small>
+        </div>
+        
+        <div class="warning-box">
+            WARNING: THIS DOCUMENT IS CLASSIFIED BY ORDER OF OVERSEER COUNCIL [O5]. UNAUTHORIZED ACCESS IS PUNISHABLE BY IMMEDIATE TERMINATION.
+        </div>
+
+        <p><strong>Item #:</strong> SCP-0017</p>
+        <p><strong>Object Class:</strong> Euclid</p>
+
+        <h2>Special Containment Procedures:</h2>
+        <p>SCP-0017 is to be contained within a specialized, hermetically sealed Temporal Stabilization Vault at Sector-<span class="redacted">██</span>. The vault must be lined with high-density lead-alloys and continuously pressurized to a near-vacuum state to minimize the entity's ability to manipulate local molecular density. The containment chamber must be actively monitored by an array of no fewer than four (4) Scranton Reality Anchors (SRAs) and two (2) Xyank/Ananthashesha Time Constant (XACT) stabilizers. These devices must maintain a constant baseline reality rating of &lt;1.2 Humes to suppress SCP-0017's spatial-temporal desynchronization capabilities.</p>
+
+        <h2>Description:</h2>
+        <p>SCP-0017 is a humanoid entity, biologically female, displaying the physical and physiological characteristics of a human adolescent between 17 and 19 years of age. SCP-0017 stands 170 cm tall and weighs 58 kg.</p>
+        <p>SCP-0017 is a localized temporal anomaly. The entity exists in a state of permanent biological stasis; cellular senescence (aging) and standard metabolic decay do not occur within its organism. Consequently, the entity's biological age has remained entirely unchanged since its recovery by the Foundation in 20<span class="redacted">██</span>.</p>
+        <p>SCP-0017 exhibits severe spatial-temporal instability. The entity can alter its molecular density at will, granting it total visual invisibility and the ability to phase through solid matter. However, SCP-0017 is incapable of maintaining a permanent anchor to current reality.</p>
+        <p>The entity frequently undergoes involuntary desynchronization events, causing it to fluctuate between our universe and alternate temporal timelines. Because these shifts are entirely unstable, SCP-0017 cannot control its destination or duration. Upon remanifestation, the entity typically displays acute physical disorientation and sensory overload.</p>
+
+        <h2>Historical Addendum:</h2>
+        <p>Prior to Foundation containment, SCP-0017 was held in the custody of the Chaos Insurgency following the initial manifestation of her anomalous properties. The entity's presence at CI Insurgency Compound-04 was verified in October 2000 by embedded undercover operative Agent <span class="redacted">███</span> during a clandestine reconnaissance operation. Agent <span class="redacted">███</span> reported observing the entity drifting through internal structural barriers within the facility while in an unstable, partially phased state.</p>
+        <p>Following the extraction of Agent <span class="redacted">███</span>'s intelligence report, Mobile Task Force Alpha-1 ("Red Right Hand") executed a targeted raid on Compound-04 on <span class="redacted">██/██/2001</span>. SCP-0017 was successfully recovered during the assault, though the operation resulted in heavy casualties due to spontaneous, localized temporal fluctuations triggered by the entity's acute distress.</p>
+    </div>
+
+    <script>
+        function checkLogin() {
+            var user = document.getElementById("usernameInput").value;
+            var pass = document.getElementById("passwordInput").value;
+
+            // ID & Password (Boleh tukar mengikut kesukaan awak)
+            if (user === "A0-6XF-V4X" && pass === "39486") {
+                alert("ACCESS GRANTED. LOADING REPOSITORY...");
+                document.getElementById("loginBox").style.display = "none"; 
+                document.getElementById("scpDocument").style.display = "block"; 
+            } else {
+                alert("ACCESS DENIED: Invalid Credentials.");
+            }
+        }
+    </script>
+
+</body>
+  </html>
